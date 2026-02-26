@@ -1,0 +1,20 @@
+{
+    "Serverless Clean Handler":{
+        "prefix": "cleanHandler",
+        "body": [
+            "import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';",
+            "",
+            "export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {",
+            "    // Your logic here",
+            "    return {",
+            "        statusCode: 200,",
+            "        body: JSON.stringify({ message: 'Hello World!' }),",
+            "    };",
+            "};"
+        ],
+        "description": "A clean AWS Lambda handler template for API Gateway events."
+    },
+    "Dtos":{
+
+    }
+}

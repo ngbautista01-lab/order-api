@@ -1,0 +1,60 @@
+org: projects13
+app: orderflow-api
+service: order-api
+
+custom:
+  stage: ${opt:stage, 'dev'}
+  awsRegion: ${env:AWS_REGION, 'us-east-1'}
+  cognitoClientId: ${env:COGNITO_CLIENT_ID, ssm:/order-api/${self:custom.stage}/cognito-client-id, ''}
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ${self:custom.awsRegion}
+  environment:
+    COGNITO_CLIENT_ID: ${self:custom.cognitoClientId}
+    COGNITO_CLIENT_SECRET: ${env:COGNITO_CLIENT_SECRET, ''}
+    ORDER_PENDING_MAX_DAYS: ${env:ORDER_PENDING_MAX_DAYS, '120'}
+
+functions:
+  authRegister:
+    handler: src/modules/auth/handlers.register
+    events:
+      - httpApi:
+          path: /auth/register
+          method: post
+
+  authConfirm:
+    handler: src/modules/auth/handlers.confirm
+    events:
+      - httpApi:
+          path: /auth/confirm
+          method: post
+
+  authLogin:
+    handler: src/modules/auth/handlers.login
+    events:
+      - httpApi:
+          path: /auth/login
+          method: post
+
+  authLogout:
+    handler: src/modules/auth/handlers.logout
+    events:
+      - httpApi:
+          path: /auth/logout
+          method: post
+
+  authUpdateUser:
+    handler: src/modules/auth/handlers.updateUser
+    events:
+      - httpApi:
+          path: /auth/user
+          method: patch
+
+  hello:
+    handler: handler.hello
+    events:
+      - httpApi:
+          path: /
+          method: get
