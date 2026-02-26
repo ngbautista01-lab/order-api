@@ -15,7 +15,7 @@ import {
 import { createHmac } from 'crypto';
 import { UserBranch, UserRole } from '../domain/auth.types';
 import { User } from '../domain/user.entity';
-import { AuthRepository, AuthTokens } from '../ports/identity.port';
+import { AuthPort, AuthTokens } from '../ports/identity.port';
 
 if (!process.env.COGNITO_CLIENT_ID) {
   throw new Error('COGNITO_CLIENT_ID is not defined');
@@ -212,7 +212,7 @@ async function logoutCognito(refreshToken: string): Promise<void> {
   }
 }
 
-export class CognitoIdentityRepository implements AuthRepository {
+export class CognitoIdentityRepository implements AuthPort {
   async create(user: User, password: string): Promise<User> {
     await signUpCognito(user, password);
     return user;

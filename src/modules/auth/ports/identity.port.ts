@@ -9,7 +9,7 @@ export interface AuthTokens {
   tokenType?: string;
 }
 
-export interface AuthRepository {
+export interface AuthPort {
   create(user: User, password: string): Promise<User>;
   update(
     accessToken: string,
