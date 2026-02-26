@@ -5,7 +5,7 @@ import { AuthPort, AuthTokens } from '../ports/identity.port';
 import { ConfirmUserDto, LoginUserDto, LogoutUserDto, RegisterUserDto, UpdateUserDto } from './dtos';
 
 export class AuthService {
-  constructor(private readonly authPort: AuthPort) {}
+  constructor(private readonly authRepository: AuthPort) {}
 
   async register(dto: RegisterUserDto, creatorRoleInput: string) {
     const now = new Date();
@@ -28,19 +28,19 @@ export class AuthService {
       now
     );
 
-    return this.authPort.create(user, dto.password);
+    return this.authRepository.create(user, dto.password);
   }
 
   async confirm(dto: ConfirmUserDto): Promise<void> {
-    await this.authPort.confirm(dto.email, dto.code);
+    await this.authRepository.confirm(dto.email, dto.code);
   }
 
   async login(dto: LoginUserDto): Promise<AuthTokens> {
-    return this.authPort.login(dto.email, dto.password);
+    return this.authRepository.login(dto.email, dto.password);
   }
 
   async logout(dto: LogoutUserDto): Promise<void> {
-    await this.authPort.logout(dto.refreshToken);
+    await this.authRepository.logout(dto.refreshToken);
   }
 
   async updateUser(dto: UpdateUserDto, actorRoleInput: string, accessToken: string): Promise<void> {
@@ -52,7 +52,7 @@ export class AuthService {
       assertCanCreateRole(actorRole, targetRole);
     }
 
-    await this.authPort.update(accessToken, {
+    await this.authRepository.update(accessToken, {
       name: dto.name,
       lastname: dto.lastname,
       phone: dto.phone,
