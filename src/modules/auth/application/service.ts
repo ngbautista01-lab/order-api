@@ -1,18 +1,69 @@
 import { randomUUID } from 'crypto';
 import { UserEntity } from '../domain/user.entity';
 import { assertCanCreateRole, mapUserBranchInput, mapUserRoleInput, mapUserRoleOrDefault } from '../domain/auth.rules';
-import { AuthPort, AuthTokens } from '../ports/identity.port';
-import { ConfirmUserDto, LoginUserDto, LogoutUserDto, RegisterUserDto, UpdateUserDto } from './dtos';
+import { AuthPort, AuthTokens, AuthUserView } from '../ports/identity.port';
+import {
+  ConfirmUserDto,
+  DeleteUserDto,
+  GetUserByIdDto,
+  GetUsersQueryDto,
+  LoginUserDto,
+  LogoutUserDto,
+  RegisterUserDto,
+  UpdateUserDto,
+} from './dtos';
+import { UserBranch, UserBranchEnum } from '../domain/auth.types';
+import { forbidden, notFound } from '../../../shared/http/app-error';
+
+const MANAGER_SCOPED_ROLES = new Set(['MANAGER', 'EMPLOYEE', 'CUSTOMER']);
+
+function assertCanReadUsers(actorRole: string): 'ADMIN' | 'MANAGER' {
+  const role = mapUserRoleInput(actorRole);
+  if (role !== 'ADMIN' && role !== 'MANAGER') {
+    forbidden('Only ADMIN or MANAGER can read users');
+  }
+  return role;
+}
+
+function ensureManagerBranchScope(
+  actorBranch?: string,
+  requestedBranch?: UserBranch
+): UserBranch {
+  const normalizedActorBranch = actorBranch?.trim().toUpperCase() as UserBranch | undefined;
+  const branch = normalizedActorBranch ?? UserBranchEnum.ALL;
+
+  if (branch === UserBranchEnum.ALL) {
+    if (requestedBranch === UserBranchEnum.ALL) {
+      forbidden('MANAGER cannot query ALL branch');
+    }
+    return requestedBranch ?? UserBranchEnum.ALL;
+  }
+
+  if (requestedBranch && requestedBranch !== branch) {
+    forbidden('MANAGER can only query users from the same branch');
+  }
+
+    return branch as UserBranch;
+}
 
 export class AuthService {
   constructor(private readonly authRepository: AuthPort) {}
 
-  async register(dto: RegisterUserDto, creatorRoleInput: string) {
+  async register(dto: RegisterUserDto, creatorRoleInput?: string) {
     const now = new Date();
-    const creatorRole = mapUserRoleInput(creatorRoleInput);
-    const role = mapUserRoleOrDefault(dto.role, 'CUSTOMER');
+    let role = mapUserRoleOrDefault(dto.role, 'CUSTOMER');
+
+    if (!creatorRoleInput) {
+      if (role !== 'CUSTOMER') {
+        throw new Error('Public register can only create CUSTOMER users');
+      }
+      role = 'CUSTOMER';
+    } else {
+      const creatorRole = mapUserRoleInput(creatorRoleInput);
+      assertCanCreateRole(creatorRole, role);
+    }
+
     const branch = mapUserBranchInput(role, dto.branch);
-    assertCanCreateRole(creatorRole, role);
 
     const user = new UserEntity(
       randomUUID(),
@@ -60,5 +111,63 @@ export class AuthService {
       role: targetRole,
       branch: targetBranch,
     });
+  }
+
+  async deleteUser(dto: DeleteUserDto, actorRoleInput: string): Promise<void> {
+    const actorRole = mapUserRoleInput(actorRoleInput);
+    if (actorRole !== 'ADMIN') {
+      forbidden('Only ADMIN can delete users');
+    }
+
+    await this.authRepository.delete(dto.email);
+  }
+
+  async getUsers(filters: GetUsersQueryDto, actorRoleInput: string, actorBranch?: string): Promise<AuthUserView[]> {
+    const actorRole = assertCanReadUsers(actorRoleInput);
+    let roleFilter = filters.role ? mapUserRoleInput(filters.role) : undefined;
+    let branchFilter = filters.branch;
+
+    if (actorRole === 'MANAGER') {
+      branchFilter = ensureManagerBranchScope(actorBranch, branchFilter);
+      if (roleFilter === 'ADMIN') {
+        forbidden('MANAGER cannot query ADMIN users');
+      }
+    }
+
+    const users = await this.authRepository.getUsers({
+      role: roleFilter,
+      branch: branchFilter,
+    });
+
+    if (actorRole === 'MANAGER') {
+      return users.filter((user) => {
+        const sameBranch = user.branch === branchFilter;
+        const allowedRole = !!user.role && MANAGER_SCOPED_ROLES.has(user.role);
+        return sameBranch && allowedRole;
+      });
+    }
+
+    return users;
+  }
+
+  async getUserById(dto: GetUserByIdDto, actorRoleInput: string, actorBranch?: string): Promise<AuthUserView> {
+    const actorRole = assertCanReadUsers(actorRoleInput);
+    const user = await this.authRepository.getUserById(dto.id);
+
+    if (!user) {
+      notFound('User not found');
+    }
+
+    if (actorRole === 'MANAGER') {
+      const branch = ensureManagerBranchScope(actorBranch);
+      if (!user.role || !MANAGER_SCOPED_ROLES.has(user.role)) {
+        forbidden('Forbidden');
+      }
+      if (user.branch !== branch) {
+        forbidden('Forbidden');
+      }
+    }
+
+    return user;
   }
 }

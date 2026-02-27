@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 600 16px Arial, sans-serif; fill: #334155; }
+      .contextTitle { font: 700 20px Arial, sans-serif; fill: #0f172a; }
+      .label { font: 600 14px Arial, sans-serif; fill: #0f172a; }
+      .small { font: 500 12px Arial, sans-serif; fill: #334155; }
+      .contextAuth { fill: #eef2ff; stroke: #4f46e5; stroke-width: 2.2; rx: 16; ry: 16; }
+      .contextOrdering { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.2; rx: 16; ry: 16; }
+      .shared { fill: #fff7ed; stroke: #f97316; stroke-width: 2.2; rx: 16; ry: 16; }
+      .layer { fill: #ffffff; stroke: #334155; stroke-width: 1.8; rx: 10; ry: 10; }
+      .infra { fill: #f8fafc; stroke: #0ea5e9; stroke-width: 1.8; rx: 10; ry: 10; }
+      .external { fill: #fef9c3; stroke: #ca8a04; stroke-width: 2; rx: 10; ry: 10; }
+      .arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .double { stroke: #475569; stroke-width: 2.2; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+      .dashed { stroke: #0f766e; stroke-width: 2.1; stroke-dasharray: 8 6; fill: none; marker-end: url(#arrowTeal); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#475569" />
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <text x="34" y="48" class="title">Order API - DDD Bounded Contexts (Updated)</text>
+  <text x="34" y="74" class="subtitle">Auth + Ordering + Shared Cross-Cutting Components</text>
+
+  <rect x="22" y="100" width="664" height="660" class="contextAuth" />
+  <text x="44" y="132" class="contextTitle">Bounded Context: Auth</text>
+
+  <rect x="52" y="170" width="284" height="128" class="layer" />
+  <text x="74" y="196" class="label">Interface Layer</text>
+  <text x="74" y="218" class="small">handlers.ts</text>
+  <text x="74" y="238" class="small">register/login/confirm/logout</text>
+  <text x="74" y="258" class="small">update/delete + getUsers/getUserById</text>
+  <text x="74" y="278" class="small">JWT claims + header fallback</text>
+
+  <rect x="52" y="334" width="284" height="108" class="layer" />
+  <text x="74" y="360" class="label">Application Layer</text>
+  <text x="74" y="382" class="small">AuthService</text>
+  <text x="74" y="402" class="small">role rules + branch scope</text>
+  <text x="74" y="422" class="small">manager/admin read policies</text>
+
+  <rect x="52" y="478" width="284" height="142" class="layer" />
+  <text x="74" y="504" class="label">Domain Layer</text>
+  <text x="74" y="526" class="small">UserEntity</text>
+  <text x="74" y="546" class="small">auth.rules / auth.types</text>
+  <text x="74" y="566" class="small">ubiquitous language:</text>
+  <text x="74" y="586" class="small">role, branch, status, actor scope</text>
+
+  <rect x="370" y="212" width="286" height="148" class="infra" />
+  <text x="392" y="238" class="label">Infrastructure (AWS)</text>
+  <text x="392" y="260" class="small">CognitoIdentityRepository</text>
+  <text x="392" y="280" class="small">SignUp/Login/Confirm/Update/Delete</text>
+  <text x="392" y="300" class="small">ListUsers + AdminGetUser</text>
+  <text x="392" y="320" class="small">filter by role/branch</text>
+
+  <rect x="370" y="394" width="286" height="98" class="infra" />
+  <text x="392" y="420" class="label">Infrastructure (Local)</text>
+  <text x="392" y="442" class="small">InMemoryIdentityRepository</text>
+  <text x="392" y="462" class="small">USE_IN_MEMORY_AUTH=true</text>
+
+  <rect x="370" y="534" width="286" height="118" class="external" />
+  <text x="392" y="560" class="label">External Service</text>
+  <text x="392" y="582" class="small">Amazon Cognito User Pool</text>
+  <text x="392" y="602" class="small">App Client + JWT Issuer</text>
+  <text x="392" y="622" class="small">custom:role/custom:branch</text>
+
+  <path d="M194 298 L194 334" class="arrow" />
+  <path d="M194 442 L194 478" class="arrow" />
+  <path d="M336 388 L370 286" class="arrow" />
+  <path d="M336 388 L370 444" class="arrow" />
+  <path d="M514 360 L514 534" class="double" />
+
+  <rect x="754" y="100" width="664" height="660" class="contextOrdering" />
+  <text x="776" y="132" class="contextTitle">Bounded Context: Ordering</text>
+
+  <rect x="784" y="170" width="284" height="128" class="layer" />
+  <text x="806" y="196" class="label">Interface Layer</text>
+  <text x="806" y="218" class="small">handlers.ts</text>
+  <text x="806" y="238" class="small">create/get/list/update/delete</text>
+  <text x="806" y="258" class="small">zod validation + actor mapping</text>
+  <text x="806" y="278" class="small">HTTP error normalization</text>
+
+  <rect x="784" y="334" width="284" height="108" class="layer" />
+  <text x="806" y="360" class="label">Application Layer</text>
+  <text x="806" y="382" class="small">OrderService</text>
+  <text x="806" y="402" class="small">assignment rules + visibility scope</text>
+  <text x="806" y="422" class="small">auto-cancel pending by age</text>
+
+  <rect x="784" y="478" width="284" height="142" class="layer" />
+  <text x="806" y="504" class="label">Domain Layer</text>
+  <text x="806" y="526" class="small">OrderEntity + order.types</text>
+  <text x="806" y="546" class="small">order.rules (scope + expiration)</text>
+  <text x="806" y="566" class="small">ubiquitous language:</text>
+  <text x="806" y="586" class="small">status, branch, assignment, pending window</text>
+
+  <rect x="1102" y="190" width="286" height="132" class="infra" />
+  <text x="1124" y="216" class="label">Infrastructure (AWS)</text>
+  <text x="1124" y="238" class="small">DynamoOrderRepository</text>
+  <text x="1124" y="258" class="small">SQSEmployeeAssignmentRepository</text>
+  <text x="1124" y="278" class="small">batch poll + branch match + rotation</text>
+  <text x="1124" y="298" class="small">explicit fallback policy</text>
+
+  <rect x="1102" y="356" width="286" height="108" class="infra" />
+  <text x="1124" y="382" class="label">Infrastructure (Local)</text>
+  <text x="1124" y="404" class="small">InMemoryOrderRepository</text>
+  <text x="1124" y="424" class="small">InMemoryEmployeeAssignmentRepository</text>
+  <text x="1124" y="444" class="small">USE_IN_MEMORY_ORDERING=true</text>
+
+  <rect x="1102" y="500" width="286" height="134" class="external" />
+  <text x="1124" y="526" class="label">External Services</text>
+  <text x="1124" y="548" class="small">DynamoDB orders table</text>
+  <text x="1124" y="568" class="small">SQS employee assignment queue</text>
+  <text x="1124" y="588" class="small">CloudWatch logs + alarms</text>
+  <text x="1124" y="608" class="small">(Errors / Throttles)</text>
+
+  <path d="M926 298 L926 334" class="arrow" />
+  <path d="M926 442 L926 478" class="arrow" />
+  <path d="M1068 388 L1102 252" class="arrow" />
+  <path d="M1068 388 L1102 410" class="arrow" />
+  <path d="M1246 322 L1246 500" class="double" />
+  <path d="M1246 464 L1246 500" class="double" />
+
+  <path d="M686 256 C724 256, 716 256, 754 256" class="dashed" />
+  <text x="700" y="240" class="small" fill="#0f766e">Published language via JWT claims/headers:</text>
+  <text x="700" y="258" class="small" fill="#0f766e">userId, role, branch, status</text>
+
+  <rect x="22" y="786" width="1396" height="90" class="shared" />
+  <text x="44" y="816" class="contextTitle">Shared Cross-Cutting Layer</text>
+  <text x="44" y="838" class="small">src/shared/http/app-error.ts + error-handler.ts (standard HTTP mapping) | src/shared/observability/logger.ts (JSON logs)</text>
+  <text x="44" y="858" class="small">Result: consistent 4xx/5xx behavior, clearer diagnostics, and local/cloud parity for testing.</text>
+</svg>

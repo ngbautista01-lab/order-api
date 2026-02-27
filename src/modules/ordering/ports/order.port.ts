@@ -8,4 +8,5 @@ export interface OrderPort {
   delete(id: string): Promise<void>;
   findById(id: string): Promise<Order | null>;
   getOrders(filters: GetOrdersDto, scope: OrderVisibilityScope, actor: UserContext): Promise<Order[]>;
+  cancelExpiredPendingOrders(now?: Date): Promise<{ scanned: number; cancelled: number }>;
 }

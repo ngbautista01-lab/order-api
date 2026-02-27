@@ -41,3 +41,4 @@ export function cancelOrderByMaxDay(
   const newStatus = shouldAutoCancelPendingOrder(order, now) ? 'CANCELLED' : order.status;
   return newStatus
 }
+

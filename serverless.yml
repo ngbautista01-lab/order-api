@@ -5,16 +5,65 @@ service: order-api
 custom:
   stage: ${opt:stage, 'dev'}
   awsRegion: ${env:AWS_REGION, 'us-east-1'}
-  cognitoClientId: ${env:COGNITO_CLIENT_ID, ssm:/order-api/${self:custom.stage}/cognito-client-id, ''}
+  awsAccountId: ${env:AWS_ACCOUNT_ID, '933713038012'}
+  ordersTableName: ${self:service}-${self:custom.stage}-orders
+  cognitoUserPoolId: ${env:COGNITO_USER_POOL_ID}
+  cognitoIssuerUrl: ${env:COGNITO_ISSUER_URL}
+  cognitoClientId: ${env:COGNITO_CLIENT_ID, ssm:/order-api/${self:custom.stage}/cognito-client-id}
+  serverless-offline:
+    httpPort: 3000
+
+plugins:
+  - serverless-offline
 
 provider:
   name: aws
   runtime: nodejs20.x
   region: ${self:custom.awsRegion}
+  logs:
+    httpApi: true
+  httpApi:
+    authorizers:
+      cognitoJwt:
+        type: jwt
+        identitySource: $request.header.Authorization
+        issuerUrl: ${self:custom.cognitoIssuerUrl}
+        audience:
+          - ${self:custom.cognitoClientId}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - sqs:ReceiveMessage
+            - sqs:DeleteMessage
+            - sqs:SendMessage
+            - sqs:GetQueueAttributes
+          Resource:
+            - arn:aws:sqs:${self:provider.region}:${self:custom.awsAccountId}:order-employee-assignment-dev
+        - Effect: Allow
+          Action:
+            - cognito-idp:AdminDeleteUser
+            - cognito-idp:AdminGetUser
+            - cognito-idp:ListUsers
+          Resource:
+            - arn:aws:cognito-idp:${self:provider.region}:${self:custom.awsAccountId}:userpool/${self:custom.cognitoUserPoolId}
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Scan
+          Resource:
+            - arn:aws:dynamodb:${self:provider.region}:${self:custom.awsAccountId}:table/${self:custom.ordersTableName}
   environment:
     COGNITO_CLIENT_ID: ${self:custom.cognitoClientId}
+    COGNITO_USER_POOL_ID: ${self:custom.cognitoUserPoolId}
     COGNITO_CLIENT_SECRET: ${env:COGNITO_CLIENT_SECRET, ''}
     ORDER_PENDING_MAX_DAYS: ${env:ORDER_PENDING_MAX_DAYS, '120'}
+    ORDER_EMPLOYEE_QUEUE_URL: ${env:ORDER_EMPLOYEE_QUEUE_URL}
+    ORDERS_TABLE: ${self:custom.ordersTableName}
 
 functions:
   authRegister:
@@ -51,6 +100,71 @@ functions:
       - httpApi:
           path: /auth/user
           method: patch
+          authorizer: cognitoJwt
+
+  authDeleteUser:
+    handler: src/modules/auth/handlers.deleteUser
+    events:
+      - httpApi:
+          path: /auth/user
+          method: delete
+          authorizer: cognitoJwt
+
+  authGetUsers:
+    handler: src/modules/auth/handlers.getUsers
+    events:
+      - httpApi:
+          path: /auth/users
+          method: get
+          authorizer: cognitoJwt
+
+  authGetUserById:
+    handler: src/modules/auth/handlers.getUserById
+    events:
+      - httpApi:
+          path: /auth/users/{id}
+          method: get
+          authorizer: cognitoJwt
+
+  orderCreate:
+    handler: src/modules/ordering/handlers.createOrder
+    events:
+      - httpApi:
+          path: /orders
+          method: post
+          authorizer: cognitoJwt
+
+  orderGetAll:
+    handler: src/modules/ordering/handlers.getOrders
+    events:
+      - httpApi:
+          path: /orders
+          method: get
+          authorizer: cognitoJwt
+
+  orderGetById:
+    handler: src/modules/ordering/handlers.getOrderById
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: get
+          authorizer: cognitoJwt
+
+  orderUpdate:
+    handler: src/modules/ordering/handlers.updateOrder
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: patch
+          authorizer: cognitoJwt
+
+  orderDelete:
+    handler: src/modules/ordering/handlers.deleteOrder
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: delete
+          authorizer: cognitoJwt
 
   hello:
     handler: handler.hello
@@ -58,3 +172,57 @@ functions:
       - httpApi:
           path: /
           method: get
+
+resources:
+  Resources:
+    AuthLoginErrorsAlarm:
+      Type: AWS::CloudWatch::Alarm
+      Properties:
+        AlarmName: ${self:service}-${self:custom.stage}-authLogin-errors
+        AlarmDescription: Alarm when authLogin Lambda has errors
+        Namespace: AWS/Lambda
+        MetricName: Errors
+        Dimensions:
+          - Name: FunctionName
+            Value:
+              Ref: AuthLoginLambdaFunction
+        Statistic: Sum
+        Period: 300
+        EvaluationPeriods: 1
+        Threshold: 1
+        ComparisonOperator: GreaterThanOrEqualToThreshold
+        TreatMissingData: notBreaching
+    OrderCreateErrorsAlarm:
+      Type: AWS::CloudWatch::Alarm
+      Properties:
+        AlarmName: ${self:service}-${self:custom.stage}-orderCreate-errors
+        AlarmDescription: Alarm when orderCreate Lambda has errors
+        Namespace: AWS/Lambda
+        MetricName: Errors
+        Dimensions:
+          - Name: FunctionName
+            Value:
+              Ref: OrderCreateLambdaFunction
+        Statistic: Sum
+        Period: 300
+        EvaluationPeriods: 1
+        Threshold: 1
+        ComparisonOperator: GreaterThanOrEqualToThreshold
+        TreatMissingData: notBreaching
+    OrderCreateThrottlesAlarm:
+      Type: AWS::CloudWatch::Alarm
+      Properties:
+        AlarmName: ${self:service}-${self:custom.stage}-orderCreate-throttles
+        AlarmDescription: Alarm when orderCreate Lambda is throttled
+        Namespace: AWS/Lambda
+        MetricName: Throttles
+        Dimensions:
+          - Name: FunctionName
+            Value:
+              Ref: OrderCreateLambdaFunction
+        Statistic: Sum
+        Period: 300
+        EvaluationPeriods: 1
+        Threshold: 1
+        ComparisonOperator: GreaterThanOrEqualToThreshold
+        TreatMissingData: notBreaching

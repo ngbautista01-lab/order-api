@@ -4,7 +4,7 @@ const mockState = {
   revokedTokens: new Set(),
 };
 
-jest.mock('../../.test-dist/modules/auth/infrastructure/cognito.identity', () => {
+jest.mock('../../src/modules/auth/infrastructure/cognito.identity.ts', () => {
   class CognitoIdentityRepository {
     async create(user, password) {
       mockState.usersByEmail.set(user.email, Object.assign({}, user, { password: password, confirmed: false }));
@@ -57,7 +57,7 @@ jest.mock('../../.test-dist/modules/auth/infrastructure/cognito.identity', () =>
   return { CognitoIdentityRepository };
 });
 
-const handlers = require('../../.test-dist/modules/auth/handlers.js');
+const handlers = require('../../src/modules/auth/handlers.ts');
 
 function createEvent(body, extra) {
   return Object.assign(
@@ -145,6 +145,7 @@ describe('auth e2e flow', () => {
         { role: 'EMPLOYEE', branch: 'WEST' },
         {
           headers: {
+            'x-user-id': 'manager-actor',
             'x-user-role': 'MANAGER',
             authorization: `Bearer ${tokens.accessToken}`,
           },
@@ -158,6 +159,7 @@ describe('auth e2e flow', () => {
         { role: 'MANAGER', branch: 'WEST' },
         {
           headers: {
+            'x-user-id': 'employee-actor',
             'x-user-role': 'EMPLOYEE',
             authorization: `Bearer ${tokens.accessToken}`,
           },
@@ -171,3 +173,4 @@ describe('auth e2e flow', () => {
     expect(mockState.revokedTokens.has(tokens.refreshToken)).toBe(true);
   });
 });
+

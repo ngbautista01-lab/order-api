@@ -4,7 +4,7 @@ const mockLogin = jest.fn();
 const mockLogout = jest.fn();
 const mockUpdateUser = jest.fn();
 
-jest.mock('../../.test-dist/modules/auth/application/service', () => ({
+jest.mock('../../src/modules/auth/application/service.ts', () => ({
   AuthService: jest.fn().mockImplementation(() => ({
     register: mockRegister,
     confirm: mockConfirm,
@@ -14,11 +14,11 @@ jest.mock('../../.test-dist/modules/auth/application/service', () => ({
   })),
 }));
 
-jest.mock('../../.test-dist/modules/auth/infrastructure/cognito.identity', () => ({
+jest.mock('../../src/modules/auth/infrastructure/cognito.identity.ts', () => ({
   CognitoIdentityRepository: jest.fn().mockImplementation(() => ({})),
 }));
 
-const handlers = require('../../.test-dist/modules/auth/handlers.js');
+const handlers = require('../../src/modules/auth/handlers.ts');
 
 function createEvent(body, extra) {
   return Object.assign(
@@ -100,6 +100,7 @@ describe('auth handlers unit', () => {
       { role: 'EMPLOYEE', branch: 'SOUTH' },
       {
         headers: {
+          'x-user-id': 'manager-1',
           'x-user-role': 'MANAGER',
           authorization: 'Bearer access-token-1',
         },
@@ -129,3 +130,4 @@ describe('auth handlers unit', () => {
     expect(mockRegister).not.toHaveBeenCalled();
   });
 });
+

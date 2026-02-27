@@ -56,11 +56,38 @@ export const logoutRequestSchema = z.object({
   refreshToken: z.string().trim().min(1),
 });
 
+export const deleteUserRequestSchema = z.object({
+  email: z.string().trim().email(),
+});
+
+const userRoleSchema = z
+  .string()
+  .trim()
+  .transform((value) => value.toUpperCase())
+  .pipe(z.enum(['ADMIN', 'MANAGER', 'EMPLOYEE', 'CUSTOMER']));
+
+export const getUsersQuerySchema = z.object({
+  role: userRoleSchema.optional(),
+  branch: z
+    .string()
+    .trim()
+    .transform((value) => value.toUpperCase())
+    .pipe(z.nativeEnum(UserBranchEnum))
+    .optional(),
+});
+
+export const getUserByIdParamSchema = z.object({
+  id: z.string().trim().min(1),
+});
+
 export type RegisterRequest = z.infer<typeof registerRequestSchema>;
 export type UpdateUserRequest = z.infer<typeof updateUserRequestSchema>;
 export type ConfirmRequest = z.infer<typeof confirmRequestSchema>;
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
 export type LogoutRequest = z.infer<typeof logoutRequestSchema>;
+export type DeleteUserRequest = z.infer<typeof deleteUserRequestSchema>;
+export type GetUsersQueryRequest = z.infer<typeof getUsersQuerySchema>;
+export type GetUserByIdParamRequest = z.infer<typeof getUserByIdParamSchema>;
 
 export interface AuthTokensResponse {
   accessToken: string;

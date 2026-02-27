@@ -33,3 +33,16 @@ export interface LoginUserDto {
 export interface LogoutUserDto {
   refreshToken: string;
 }
+
+export interface DeleteUserDto {
+  email: string;
+}
+
+export interface GetUsersQueryDto {
+  role?: string;
+  branch?: UserBranch;
+}
+
+export interface GetUserByIdDto {
+  id: string;
+}

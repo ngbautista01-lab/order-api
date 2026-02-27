@@ -1,0 +1,1132 @@
+[
+  {
+    "name": "Admin01",
+    "lastname": "Core",
+    "email": "admin01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100000",
+    "address": "ADMIN ALL Street 1",
+    "role": "ADMIN",
+    "branch": "ALL"
+  },
+  {
+    "name": "Admin02",
+    "lastname": "Core",
+    "email": "admin02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100001",
+    "address": "ADMIN ALL Street 2",
+    "role": "ADMIN",
+    "branch": "ALL"
+  },
+  {
+    "name": "Admin03",
+    "lastname": "Core",
+    "email": "admin03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100002",
+    "address": "ADMIN ALL Street 3",
+    "role": "ADMIN",
+    "branch": "ALL"
+  },
+  {
+    "name": "Manager01",
+    "lastname": "North",
+    "email": "manager.north.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100003",
+    "address": "MANAGER NORTH Street 4",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager02",
+    "lastname": "North",
+    "email": "manager.north.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100004",
+    "address": "MANAGER NORTH Street 5",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager03",
+    "lastname": "North",
+    "email": "manager.north.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100005",
+    "address": "MANAGER NORTH Street 6",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager04",
+    "lastname": "North",
+    "email": "manager.north.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100006",
+    "address": "MANAGER NORTH Street 7",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager05",
+    "lastname": "North",
+    "email": "manager.north.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100007",
+    "address": "MANAGER NORTH Street 8",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager06",
+    "lastname": "North",
+    "email": "manager.north.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100008",
+    "address": "MANAGER NORTH Street 9",
+    "role": "MANAGER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Manager01",
+    "lastname": "South",
+    "email": "manager.south.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100009",
+    "address": "MANAGER SOUTH Street 10",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager02",
+    "lastname": "South",
+    "email": "manager.south.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100010",
+    "address": "MANAGER SOUTH Street 11",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager03",
+    "lastname": "South",
+    "email": "manager.south.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100011",
+    "address": "MANAGER SOUTH Street 12",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager04",
+    "lastname": "South",
+    "email": "manager.south.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100012",
+    "address": "MANAGER SOUTH Street 13",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager05",
+    "lastname": "South",
+    "email": "manager.south.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100013",
+    "address": "MANAGER SOUTH Street 14",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager06",
+    "lastname": "South",
+    "email": "manager.south.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100014",
+    "address": "MANAGER SOUTH Street 15",
+    "role": "MANAGER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Manager01",
+    "lastname": "East",
+    "email": "manager.east.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100015",
+    "address": "MANAGER EAST Street 16",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager02",
+    "lastname": "East",
+    "email": "manager.east.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100016",
+    "address": "MANAGER EAST Street 17",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager03",
+    "lastname": "East",
+    "email": "manager.east.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100017",
+    "address": "MANAGER EAST Street 18",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager04",
+    "lastname": "East",
+    "email": "manager.east.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100018",
+    "address": "MANAGER EAST Street 19",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager05",
+    "lastname": "East",
+    "email": "manager.east.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100019",
+    "address": "MANAGER EAST Street 20",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager06",
+    "lastname": "East",
+    "email": "manager.east.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100020",
+    "address": "MANAGER EAST Street 21",
+    "role": "MANAGER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Manager01",
+    "lastname": "West",
+    "email": "manager.west.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100021",
+    "address": "MANAGER WEST Street 22",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager02",
+    "lastname": "West",
+    "email": "manager.west.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100022",
+    "address": "MANAGER WEST Street 23",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager03",
+    "lastname": "West",
+    "email": "manager.west.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100023",
+    "address": "MANAGER WEST Street 24",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager04",
+    "lastname": "West",
+    "email": "manager.west.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100024",
+    "address": "MANAGER WEST Street 25",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager05",
+    "lastname": "West",
+    "email": "manager.west.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100025",
+    "address": "MANAGER WEST Street 26",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager06",
+    "lastname": "West",
+    "email": "manager.west.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100026",
+    "address": "MANAGER WEST Street 27",
+    "role": "MANAGER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Manager01",
+    "lastname": "Central",
+    "email": "manager.central.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100027",
+    "address": "MANAGER CENTRAL Street 28",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Manager02",
+    "lastname": "Central",
+    "email": "manager.central.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100028",
+    "address": "MANAGER CENTRAL Street 29",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Manager03",
+    "lastname": "Central",
+    "email": "manager.central.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100029",
+    "address": "MANAGER CENTRAL Street 30",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Manager04",
+    "lastname": "Central",
+    "email": "manager.central.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100030",
+    "address": "MANAGER CENTRAL Street 31",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Manager05",
+    "lastname": "Central",
+    "email": "manager.central.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100031",
+    "address": "MANAGER CENTRAL Street 32",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Manager06",
+    "lastname": "Central",
+    "email": "manager.central.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100032",
+    "address": "MANAGER CENTRAL Street 33",
+    "role": "MANAGER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee01",
+    "lastname": "North",
+    "email": "employee.north.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100033",
+    "address": "EMPLOYEE NORTH Street 34",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee02",
+    "lastname": "North",
+    "email": "employee.north.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100034",
+    "address": "EMPLOYEE NORTH Street 35",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee03",
+    "lastname": "North",
+    "email": "employee.north.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100035",
+    "address": "EMPLOYEE NORTH Street 36",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee04",
+    "lastname": "North",
+    "email": "employee.north.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100036",
+    "address": "EMPLOYEE NORTH Street 37",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee05",
+    "lastname": "North",
+    "email": "employee.north.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100037",
+    "address": "EMPLOYEE NORTH Street 38",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee06",
+    "lastname": "North",
+    "email": "employee.north.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100038",
+    "address": "EMPLOYEE NORTH Street 39",
+    "role": "EMPLOYEE",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Employee01",
+    "lastname": "South",
+    "email": "employee.south.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100039",
+    "address": "EMPLOYEE SOUTH Street 40",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee02",
+    "lastname": "South",
+    "email": "employee.south.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100040",
+    "address": "EMPLOYEE SOUTH Street 41",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee03",
+    "lastname": "South",
+    "email": "employee.south.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100041",
+    "address": "EMPLOYEE SOUTH Street 42",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee04",
+    "lastname": "South",
+    "email": "employee.south.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100042",
+    "address": "EMPLOYEE SOUTH Street 43",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee05",
+    "lastname": "South",
+    "email": "employee.south.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100043",
+    "address": "EMPLOYEE SOUTH Street 44",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee06",
+    "lastname": "South",
+    "email": "employee.south.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100044",
+    "address": "EMPLOYEE SOUTH Street 45",
+    "role": "EMPLOYEE",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Employee01",
+    "lastname": "East",
+    "email": "employee.east.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100045",
+    "address": "EMPLOYEE EAST Street 46",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee02",
+    "lastname": "East",
+    "email": "employee.east.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100046",
+    "address": "EMPLOYEE EAST Street 47",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee03",
+    "lastname": "East",
+    "email": "employee.east.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100047",
+    "address": "EMPLOYEE EAST Street 48",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee04",
+    "lastname": "East",
+    "email": "employee.east.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100048",
+    "address": "EMPLOYEE EAST Street 49",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee05",
+    "lastname": "East",
+    "email": "employee.east.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100049",
+    "address": "EMPLOYEE EAST Street 50",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee06",
+    "lastname": "East",
+    "email": "employee.east.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100050",
+    "address": "EMPLOYEE EAST Street 51",
+    "role": "EMPLOYEE",
+    "branch": "EAST"
+  },
+  {
+    "name": "Employee01",
+    "lastname": "West",
+    "email": "employee.west.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100051",
+    "address": "EMPLOYEE WEST Street 52",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee02",
+    "lastname": "West",
+    "email": "employee.west.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100052",
+    "address": "EMPLOYEE WEST Street 53",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee03",
+    "lastname": "West",
+    "email": "employee.west.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100053",
+    "address": "EMPLOYEE WEST Street 54",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee04",
+    "lastname": "West",
+    "email": "employee.west.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100054",
+    "address": "EMPLOYEE WEST Street 55",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee05",
+    "lastname": "West",
+    "email": "employee.west.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100055",
+    "address": "EMPLOYEE WEST Street 56",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee06",
+    "lastname": "West",
+    "email": "employee.west.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100056",
+    "address": "EMPLOYEE WEST Street 57",
+    "role": "EMPLOYEE",
+    "branch": "WEST"
+  },
+  {
+    "name": "Employee01",
+    "lastname": "Central",
+    "email": "employee.central.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100057",
+    "address": "EMPLOYEE CENTRAL Street 58",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee02",
+    "lastname": "Central",
+    "email": "employee.central.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100058",
+    "address": "EMPLOYEE CENTRAL Street 59",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee03",
+    "lastname": "Central",
+    "email": "employee.central.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100059",
+    "address": "EMPLOYEE CENTRAL Street 60",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee04",
+    "lastname": "Central",
+    "email": "employee.central.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100060",
+    "address": "EMPLOYEE CENTRAL Street 61",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee05",
+    "lastname": "Central",
+    "email": "employee.central.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100061",
+    "address": "EMPLOYEE CENTRAL Street 62",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Employee06",
+    "lastname": "Central",
+    "email": "employee.central.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100062",
+    "address": "EMPLOYEE CENTRAL Street 63",
+    "role": "EMPLOYEE",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer01",
+    "lastname": "North",
+    "email": "customer.north.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100063",
+    "address": "CUSTOMER NORTH Street 64",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer02",
+    "lastname": "North",
+    "email": "customer.north.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100064",
+    "address": "CUSTOMER NORTH Street 65",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer03",
+    "lastname": "North",
+    "email": "customer.north.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100065",
+    "address": "CUSTOMER NORTH Street 66",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer04",
+    "lastname": "North",
+    "email": "customer.north.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100066",
+    "address": "CUSTOMER NORTH Street 67",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer05",
+    "lastname": "North",
+    "email": "customer.north.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100067",
+    "address": "CUSTOMER NORTH Street 68",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer06",
+    "lastname": "North",
+    "email": "customer.north.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100068",
+    "address": "CUSTOMER NORTH Street 69",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer07",
+    "lastname": "North",
+    "email": "customer.north.07@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100069",
+    "address": "CUSTOMER NORTH Street 70",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer08",
+    "lastname": "North",
+    "email": "customer.north.08@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100070",
+    "address": "CUSTOMER NORTH Street 71",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer09",
+    "lastname": "North",
+    "email": "customer.north.09@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100071",
+    "address": "CUSTOMER NORTH Street 72",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer10",
+    "lastname": "North",
+    "email": "customer.north.10@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100072",
+    "address": "CUSTOMER NORTH Street 73",
+    "role": "CUSTOMER",
+    "branch": "NORTH"
+  },
+  {
+    "name": "Customer01",
+    "lastname": "South",
+    "email": "customer.south.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100073",
+    "address": "CUSTOMER SOUTH Street 74",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer02",
+    "lastname": "South",
+    "email": "customer.south.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100074",
+    "address": "CUSTOMER SOUTH Street 75",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer03",
+    "lastname": "South",
+    "email": "customer.south.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100075",
+    "address": "CUSTOMER SOUTH Street 76",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer04",
+    "lastname": "South",
+    "email": "customer.south.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100076",
+    "address": "CUSTOMER SOUTH Street 77",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer05",
+    "lastname": "South",
+    "email": "customer.south.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100077",
+    "address": "CUSTOMER SOUTH Street 78",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer06",
+    "lastname": "South",
+    "email": "customer.south.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100078",
+    "address": "CUSTOMER SOUTH Street 79",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer07",
+    "lastname": "South",
+    "email": "customer.south.07@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100079",
+    "address": "CUSTOMER SOUTH Street 80",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer08",
+    "lastname": "South",
+    "email": "customer.south.08@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100080",
+    "address": "CUSTOMER SOUTH Street 81",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer09",
+    "lastname": "South",
+    "email": "customer.south.09@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100081",
+    "address": "CUSTOMER SOUTH Street 82",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer10",
+    "lastname": "South",
+    "email": "customer.south.10@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100082",
+    "address": "CUSTOMER SOUTH Street 83",
+    "role": "CUSTOMER",
+    "branch": "SOUTH"
+  },
+  {
+    "name": "Customer01",
+    "lastname": "East",
+    "email": "customer.east.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100083",
+    "address": "CUSTOMER EAST Street 84",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer02",
+    "lastname": "East",
+    "email": "customer.east.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100084",
+    "address": "CUSTOMER EAST Street 85",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer03",
+    "lastname": "East",
+    "email": "customer.east.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100085",
+    "address": "CUSTOMER EAST Street 86",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer04",
+    "lastname": "East",
+    "email": "customer.east.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100086",
+    "address": "CUSTOMER EAST Street 87",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer05",
+    "lastname": "East",
+    "email": "customer.east.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100087",
+    "address": "CUSTOMER EAST Street 88",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer06",
+    "lastname": "East",
+    "email": "customer.east.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100088",
+    "address": "CUSTOMER EAST Street 89",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer07",
+    "lastname": "East",
+    "email": "customer.east.07@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100089",
+    "address": "CUSTOMER EAST Street 90",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer08",
+    "lastname": "East",
+    "email": "customer.east.08@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100090",
+    "address": "CUSTOMER EAST Street 91",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer09",
+    "lastname": "East",
+    "email": "customer.east.09@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100091",
+    "address": "CUSTOMER EAST Street 92",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer10",
+    "lastname": "East",
+    "email": "customer.east.10@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100092",
+    "address": "CUSTOMER EAST Street 93",
+    "role": "CUSTOMER",
+    "branch": "EAST"
+  },
+  {
+    "name": "Customer01",
+    "lastname": "West",
+    "email": "customer.west.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100093",
+    "address": "CUSTOMER WEST Street 94",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer02",
+    "lastname": "West",
+    "email": "customer.west.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100094",
+    "address": "CUSTOMER WEST Street 95",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer03",
+    "lastname": "West",
+    "email": "customer.west.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100095",
+    "address": "CUSTOMER WEST Street 96",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer04",
+    "lastname": "West",
+    "email": "customer.west.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100096",
+    "address": "CUSTOMER WEST Street 97",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer05",
+    "lastname": "West",
+    "email": "customer.west.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100097",
+    "address": "CUSTOMER WEST Street 98",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer06",
+    "lastname": "West",
+    "email": "customer.west.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100098",
+    "address": "CUSTOMER WEST Street 99",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer07",
+    "lastname": "West",
+    "email": "customer.west.07@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100099",
+    "address": "CUSTOMER WEST Street 100",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer08",
+    "lastname": "West",
+    "email": "customer.west.08@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100100",
+    "address": "CUSTOMER WEST Street 101",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer09",
+    "lastname": "West",
+    "email": "customer.west.09@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100101",
+    "address": "CUSTOMER WEST Street 102",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer10",
+    "lastname": "West",
+    "email": "customer.west.10@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100102",
+    "address": "CUSTOMER WEST Street 103",
+    "role": "CUSTOMER",
+    "branch": "WEST"
+  },
+  {
+    "name": "Customer01",
+    "lastname": "Central",
+    "email": "customer.central.01@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100103",
+    "address": "CUSTOMER CENTRAL Street 104",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer02",
+    "lastname": "Central",
+    "email": "customer.central.02@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100104",
+    "address": "CUSTOMER CENTRAL Street 105",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer03",
+    "lastname": "Central",
+    "email": "customer.central.03@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100105",
+    "address": "CUSTOMER CENTRAL Street 106",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer04",
+    "lastname": "Central",
+    "email": "customer.central.04@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100106",
+    "address": "CUSTOMER CENTRAL Street 107",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer05",
+    "lastname": "Central",
+    "email": "customer.central.05@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100107",
+    "address": "CUSTOMER CENTRAL Street 108",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer06",
+    "lastname": "Central",
+    "email": "customer.central.06@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100108",
+    "address": "CUSTOMER CENTRAL Street 109",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer07",
+    "lastname": "Central",
+    "email": "customer.central.07@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100109",
+    "address": "CUSTOMER CENTRAL Street 110",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer08",
+    "lastname": "Central",
+    "email": "customer.central.08@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100110",
+    "address": "CUSTOMER CENTRAL Street 111",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer09",
+    "lastname": "Central",
+    "email": "customer.central.09@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100111",
+    "address": "CUSTOMER CENTRAL Street 112",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  },
+  {
+    "name": "Customer10",
+    "lastname": "Central",
+    "email": "customer.central.10@orderflow.dev",
+    "password": "Test12123!",
+    "phone": "+1555100112",
+    "address": "CUSTOMER CENTRAL Street 113",
+    "role": "CUSTOMER",
+    "branch": "CENTRAL"
+  }
+]

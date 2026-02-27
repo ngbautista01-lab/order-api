@@ -47,8 +47,8 @@ export function assertCanCreateRole(creatorRole: UserRole, targetRole: UserRole)
     throw new Error('Only ADMIN can create MANAGER');
   }
 
-  if (targetRole === 'EMPLOYEE' && creatorRole !== 'MANAGER') {
-    throw new Error('Only MANAGER can create EMPLOYEE');
+  if (targetRole === 'EMPLOYEE' && creatorRole !== 'MANAGER' && creatorRole !== 'ADMIN') {
+    throw new Error('Only ADMIN or MANAGER can create EMPLOYEE');
   }
 }
 

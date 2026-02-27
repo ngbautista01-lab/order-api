@@ -1,0 +1,1918 @@
+{
+  "info": {
+    "name": "order-api",
+    "_postman_id": "9f0b6b16-5d6f-4f84-a4af-6f9e51a2cbaf",
+    "description": "Collection for auth and ordering module testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://x5akiovkp3.execute-api.us-east-1.amazonaws.com"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "adminUserId",
+      "value": "admin-seed-1"
+    },
+    {
+      "key": "adminRole",
+      "value": "ADMIN"
+    },
+    {
+      "key": "adminStatus",
+      "value": "ACTIVE"
+    },
+    {
+      "key": "adminBranch",
+      "value": "ALL"
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "userRoleFilter",
+      "value": "EMPLOYEE"
+    },
+    {
+      "key": "userBranchFilter",
+      "value": "NORTH"
+    },
+    {
+      "key": "loginEmail",
+      "value": "admin01@orderflow.dev"
+    },
+    {
+      "key": "loginPassword",
+      "value": "Test12123!"
+    },
+    {
+      "key": "customerUserId",
+      "value": "customer.north.01@orderflow.dev"
+    },
+    {
+      "key": "customerRole",
+      "value": "CUSTOMER"
+    },
+    {
+      "key": "customerStatus",
+      "value": "ACTIVE"
+    },
+    {
+      "key": "customerBranch",
+      "value": "NORTH"
+    },
+    {
+      "key": "publicEmail",
+      "value": ""
+    },
+    {
+      "key": "publicManagerEmail",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Public (no token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Public\",\n  \"lastname\": \"Customer\",\n  \"email\": \"public.customer@orderflow.dev\",\n  \"password\": \"Test12123!\",\n  \"phone\": \"+15550000088\",\n  \"address\": \"Public Street 1\",\n  \"role\": \"CUSTOMER\",\n  \"branch\": \"NORTH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register With Token (single)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John\",\n  \"lastname\": \"Doe\",\n  \"email\": \"john@orderflow.dev\",\n  \"password\": \"Test1234!\",\n  \"phone\": \"+15550000030\",\n  \"address\": \"Street 123\",\n  \"role\": \"CUSTOMER\",\n  \"branch\": \"NORTH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register With Token (array)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"Emp\",\n    \"lastname\": \"One\",\n    \"email\": \"emp1@orderflow.dev\",\n    \"password\": \"Test1234!\",\n    \"phone\": \"+15550000031\",\n    \"address\": \"Store North\",\n    \"role\": \"EMPLOYEE\",\n    \"branch\": \"NORTH\"\n  },\n  {\n    \"name\": \"Emp\",\n    \"lastname\": \"Two\",\n    \"email\": \"emp2@orderflow.dev\",\n    \"password\": \"Test1234!\",\n    \"phone\": \"+15550000032\",\n    \"address\": \"Store South\",\n    \"role\": \"EMPLOYEE\",\n    \"branch\": \"SOUTH\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@orderflow.dev\",\n  \"code\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "confirm"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{loginEmail}}\",\n  \"password\": \"{{loginPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.accessToken) pm.environment.set(\"accessToken\", body.accessToken);",
+                  "  if (body.refreshToken) pm.environment.set(\"refreshToken\", body.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User (single)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\",\n  \"phone\": \"+15550000999\",\n  \"branch\": \"CENTRAL\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User (array)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"Emp Updated 1\",\n    \"branch\": \"NORTH\"\n  },\n  {\n    \"name\": \"Emp Updated 2\",\n    \"branch\": \"SOUTH\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete User (single)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer2@orderflow.dev\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete User (array)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"email\": \"customer3@orderflow.dev\" },\n  { \"email\": \"customer4@orderflow.dev\" }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users?role={{userRoleFilter}}&branch={{userBranchFilter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{userRoleFilter}}"
+                },
+                {
+                  "key": "branch",
+                  "value": "{{userBranchFilter}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "{{userId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ordering",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{customerUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{customerRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{customerStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{customerBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerUserId}}\",\n  \"customerName\": \"Customer North 01\",\n  \"items\": [\n    { \"productId\": \"prod-1\", \"quantity\": 2, \"price\": 10.5 },\n    { \"productId\": \"prod-2\", \"quantity\": 1, \"price\": 25 }\n  ],\n  \"employeeBranch\": \"{{customerBranch}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders?status=PENDING&employeeBranch=NORTH",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                },
+                {
+                  "key": "employeeBranch",
+                  "value": "NORTH"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Order By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"John Doe Updated\",\n  \"items\": [\n    { \"productId\": \"prod-1\", \"quantity\": 3, \"price\": 10.5 }\n  ],\n  \"employeeBranch\": \"NORTH\",\n  \"assignedEmployeeId\": \"emp-002\",\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Cases (Automated)",
+      "item": [
+        {
+          "name": "BC01 Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{loginEmail}}\",\n  \"password\": \"{{loginPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC01 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "pm.environment.set(\"accessToken\", b.accessToken);",
+                  "if (b.refreshToken) pm.environment.set(\"refreshToken\", b.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC02 Get Users (no filters)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC02 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.users).to.be.an(\"array\");",
+                  "pm.expect(b.count).to.be.a(\"number\");",
+                  "if (b.users.length > 0 && b.users[0].id) pm.environment.set(\"userId\", b.users[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC03 Get Users (role filter)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users?role={{userRoleFilter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{userRoleFilter}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC03 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.users).to.be.an(\"array\");",
+                  "const filter = pm.environment.get(\"userRoleFilter\");",
+                  "if (filter) { b.users.forEach(u => pm.expect(u.role).to.eql(filter)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC04 Get Users (branch filter)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users?branch={{userBranchFilter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "branch",
+                  "value": "{{userBranchFilter}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC04 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.users).to.be.an(\"array\");",
+                  "const filter = pm.environment.get(\"userBranchFilter\");",
+                  "if (filter) { b.users.forEach(u => pm.expect(u.branch).to.eql(filter)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC05 Get Users (role + branch)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users?role={{userRoleFilter}}&branch={{userBranchFilter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{userRoleFilter}}"
+                },
+                {
+                  "key": "branch",
+                  "value": "{{userBranchFilter}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC05 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const rf = pm.environment.get(\"userRoleFilter\");",
+                  "const bf = pm.environment.get(\"userBranchFilter\");",
+                  "b.users.forEach(u => { if (rf) pm.expect(u.role).to.eql(rf); if (bf) pm.expect(u.branch).to.eql(bf); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC06 Get User By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC06 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.id).to.eql(pm.environment.get(\"userId\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC07 Register Public CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Public\",\n  \"lastname\": \"Customer\",\n  \"email\": \"{{publicEmail}}\",\n  \"password\": \"Test12123!\",\n  \"phone\": \"+15550000088\",\n  \"address\": \"Public Street 1\",\n  \"role\": \"CUSTOMER\",\n  \"branch\": \"NORTH\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"publicEmail\", `public.customer.${Date.now()}@orderflow.dev`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC07 status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC08 Register Public MANAGER (denied)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Public\",\n  \"lastname\": \"Manager\",\n  \"email\": \"{{publicManagerEmail}}\",\n  \"password\": \"Test12123!\",\n  \"phone\": \"+15550000089\",\n  \"address\": \"Public Street 2\",\n  \"role\": \"MANAGER\",\n  \"branch\": \"NORTH\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"publicManagerEmail\", `public.manager.${Date.now()}@orderflow.dev`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC08 status is 400 or 403\", () => pm.expect([400,403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC09 Create Order (CUSTOMER)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{customerUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{customerRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{customerStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{customerBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerUserId}}\",\n  \"customerName\": \"Customer North 01\",\n  \"items\": [\n    { \"productId\": \"prod-1\", \"quantity\": 2, \"price\": 10.5 },\n    { \"productId\": \"prod-2\", \"quantity\": 1, \"price\": 25 }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC09 status 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                  "pm.expect(b.status).to.be.oneOf([\"PENDING\",\"COMPLETED\",\"CANCELLED\"]);",
+                  "pm.environment.set(\"orderId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC10 Get Order By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC10 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.id).to.eql(pm.environment.get(\"orderId\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC11 Get Orders (status=PENDING)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders?status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC11 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b).to.be.an(\"array\");",
+                  "b.forEach(o => pm.expect(o.status).to.eql(\"PENDING\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC12 Update Order Status -> COMPLETED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC12 status 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.expect(b.id).to.eql(pm.environment.get(\"orderId\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC13 Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC13 status 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "BC14 Protected without token -> 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"BC14 unauthorized in protected route\", () => {",
+                  "  pm.expect([400,401,403]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Business Cases (Negative)",
+      "item": [
+        {
+          "name": "NEG01 Register invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{bad-json"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG01 status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG02 Login wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{loginEmail}}\",\n  \"password\": \"WrongPass123!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG02 status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG03 Get users invalid role filter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users?role=INVALID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "INVALID"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG03 status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG04 Get user by invalid id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users/does-not-exist-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "does-not-exist-id"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG04 status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG05 Create order invalid payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{customerUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{customerRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{customerStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{customerBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerUserId}}\",\n  \"customerName\": \"Customer Negative\",\n  \"items\": []\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG05 status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG06 Get order by id not found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/not-found-order-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "not-found-order-id"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG06 status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG07 Update order without fields",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              },
+              {
+                "key": "x-user-status",
+                "value": "{{adminStatus}}"
+              },
+              {
+                "key": "x-user-branch",
+                "value": "{{adminBranch}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/not-found-order-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "not-found-order-id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG07 status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG08 Protected endpoint without token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "{{adminUserId}}"
+              },
+              {
+                "key": "x-user-role",
+                "value": "{{adminRole}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"NEG08 unauthorized\", () => pm.expect([400,401,403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

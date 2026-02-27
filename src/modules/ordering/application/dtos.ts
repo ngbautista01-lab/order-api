@@ -4,13 +4,13 @@ export interface CreateOrderDto {
   customerId: string;
   customerName: string;
   items: OrderItem[];
-  emploeeBranch?: OrderBranch;
+  employeeBranch?: OrderBranch;
   assignedEmployeeId?: string;
 }
 
 export interface GetOrdersDto {
   status?: OrderStatus;
-  emploeeBranch?: OrderBranch;
+  employeeBranch?: OrderBranch;
   customerId?: string;
   employeeId?: string;
 }
@@ -19,7 +19,7 @@ export interface UpdateOrderDto {
   id: string;
   customerName?: string;
   items?: OrderItem[];
-  emploeeBranch?: OrderBranch;
+  employeeBranch?: OrderBranch;
   assignedEmployeeId?: string;
   status?: OrderStatus;
 }
@@ -31,3 +31,4 @@ export interface DeleteOrderDto {
 export interface FindOrderByIdDto {
   id: string;
 }
+

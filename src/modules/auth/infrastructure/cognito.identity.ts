@@ -1,10 +1,18 @@
 import {
+  AdminGetUserCommand,
+  AdminGetUserCommandInput,
+  AdminDeleteUserCommand,
+  AdminDeleteUserCommandInput,
+  AdminGetUserCommandOutput,
   AttributeType,
   CognitoIdentityProviderClient,
   ConfirmSignUpCommand,
   ConfirmSignUpCommandInput,
   InitiateAuthCommand,
   InitiateAuthCommandInput,
+  ListUsersCommand,
+  ListUsersCommandInput,
+  UserType,
   RevokeTokenCommand,
   RevokeTokenCommandInput,
   SignUpCommand,
@@ -15,26 +23,36 @@ import {
 import { createHmac } from 'crypto';
 import { UserBranch, UserRole } from '../domain/auth.types';
 import { User } from '../domain/user.entity';
-import { AuthPort, AuthTokens } from '../ports/identity.port';
-
-if (!process.env.COGNITO_CLIENT_ID) {
-  throw new Error('COGNITO_CLIENT_ID is not defined');
-}
+import { AuthPort, AuthTokens, AuthUserView } from '../ports/identity.port';
+import { badRequest, conflict, notFound, unauthorized } from '../../../shared/http/app-error';
 
 const client = new CognitoIdentityProviderClient({
   region: process.env.AWS_REGION,
 });
 
-const CLIENT_ID = process.env.COGNITO_CLIENT_ID;
-const CLIENT_SECRET = process.env.COGNITO_CLIENT_SECRET;
+function getRequiredEnv(name: 'COGNITO_CLIENT_ID' | 'COGNITO_USER_POOL_ID'): string {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`${name} is not defined`);
+  }
+  return value;
+}
+
+function getOptionalClientSecret(): string | undefined {
+  const value = process.env.COGNITO_CLIENT_SECRET?.trim();
+  return value ? value : undefined;
+}
 
 function getSecretHash(username: string): string | undefined {
-  if (!CLIENT_SECRET) {
+  const clientId = getRequiredEnv('COGNITO_CLIENT_ID');
+  const clientSecret = getOptionalClientSecret();
+
+  if (!clientSecret) {
     return undefined;
   }
 
-  return createHmac('sha256', CLIENT_SECRET)
-    .update(`${username}${CLIENT_ID}`)
+  return createHmac('sha256', clientSecret)
+    .update(`${username}${clientId}`)
     .digest('base64');
 }
 
@@ -47,41 +65,100 @@ function toE164(rawPhone: string): string {
   return `+1${digits}`;
 }
 
-function mapCognitoError(error: unknown, fallback: string): never {
+function attr(attributes: AttributeType[] | undefined, name: string): string | undefined {
+  const value = attributes?.find((attribute) => attribute.Name === name)?.Value;
+  return value?.trim() || undefined;
+}
+
+function toAuthUserViewFromUserType(user: UserType): AuthUserView {
+  const attributes = user.Attributes ?? [];
+  const fullName = attr(attributes, 'name');
+  const givenName = attr(attributes, 'given_name');
+  const familyName = attr(attributes, 'family_name');
+
+  return {
+    id: attr(attributes, 'sub') ?? user.Username ?? '',
+    email: attr(attributes, 'email'),
+    name: givenName ?? fullName,
+    lastname: familyName,
+    phone: attr(attributes, 'phone_number'),
+    address: attr(attributes, 'address'),
+    role: attr(attributes, 'custom:role') as UserRole | undefined,
+    branch: attr(attributes, 'custom:branch') as UserBranch | undefined,
+    status: attr(attributes, 'custom:status') ?? user.UserStatus,
+    enabled: user.Enabled,
+    createdDate: user.UserCreateDate,
+    updatedDate: user.UserLastModifiedDate,
+  };
+}
+
+function toAuthUserViewFromAdminGetUser(response: AdminGetUserCommandOutput): AuthUserView {
+  const attributes = response.UserAttributes ?? [];
+  const fullName = attr(attributes, 'name');
+  const givenName = attr(attributes, 'given_name');
+  const familyName = attr(attributes, 'family_name');
+
+  return {
+    id: attr(attributes, 'sub') ?? response.Username ?? '',
+    email: attr(attributes, 'email'),
+    name: givenName ?? fullName,
+    lastname: familyName,
+    phone: attr(attributes, 'phone_number'),
+    address: attr(attributes, 'address'),
+    role: attr(attributes, 'custom:role') as UserRole | undefined,
+    branch: attr(attributes, 'custom:branch') as UserBranch | undefined,
+    status: attr(attributes, 'custom:status') ?? response.UserStatus,
+    enabled: response.Enabled,
+    createdDate: response.UserCreateDate,
+    updatedDate: response.UserLastModifiedDate,
+  };
+}
+
+function mapCognitoError(error: unknown, fallback: string, options?: { maskAuthErrors?: boolean }): never {
+  const maskAuthErrors = options?.maskAuthErrors ?? false;
+
   if (error && typeof error === 'object' && 'name' in error) {
     const cognitoError = error as { name?: string; message?: string };
 
     switch (cognitoError.name) {
       case 'UsernameExistsException':
-        throw new Error('User already exists');
+        conflict('User already exists');
       case 'CodeMismatchException':
-        throw new Error('Invalid confirmation code');
+        badRequest('Invalid confirmation code');
       case 'ExpiredCodeException':
-        throw new Error('Confirmation code has expired');
+        badRequest('Confirmation code has expired');
       case 'InvalidPasswordException':
-        throw new Error('Password does not meet policy requirements');
+        badRequest('Password does not meet policy requirements');
       case 'InvalidParameterException':
-        throw new Error(cognitoError.message ?? 'Invalid request data');
+        badRequest(cognitoError.message ?? 'Invalid request data');
       case 'UserNotFoundException':
+        if (maskAuthErrors) {
+          unauthorized('Invalid email or password');
+        }
+        notFound('User not found');
       case 'NotAuthorizedException':
-        throw new Error('Invalid email or password');
+        if (maskAuthErrors) {
+          unauthorized('Invalid email or password');
+        }
+        unauthorized(cognitoError.message ?? fallback);
       case 'UserNotConfirmedException':
-        throw new Error('User is not confirmed yet');
+        unauthorized('User is not confirmed yet');
       default:
-        throw new Error(cognitoError.message ?? fallback);
+        badRequest(cognitoError.message ?? fallback);
     }
   }
 
-  throw new Error(fallback);
+  badRequest(fallback);
 }
 
 async function signUpCognito(user: User, password: string): Promise<void> {
   try {
+    const clientId = getRequiredEnv('COGNITO_CLIENT_ID');
     const secretHash = getSecretHash(user.email);
     const fullName = `${user.name} ${user.lastname}`.trim();
 
     const params: SignUpCommandInput = {
-      ClientId: CLIENT_ID,
+      ClientId: clientId,
       Username: user.email,
       Password: password,
       UserAttributes: [
@@ -152,9 +229,10 @@ async function updateUserCognito(
 
 async function confirmSignUpCognito(email: string, code: string): Promise<void> {
   try {
+    const clientId = getRequiredEnv('COGNITO_CLIENT_ID');
     const secretHash = getSecretHash(email);
     const params: ConfirmSignUpCommandInput = {
-      ClientId: CLIENT_ID,
+      ClientId: clientId,
       Username: email,
       ConfirmationCode: code,
       ...(secretHash ? { SecretHash: secretHash } : {}),
@@ -168,9 +246,10 @@ async function confirmSignUpCognito(email: string, code: string): Promise<void> 
 
 async function loginCognito(email: string, password: string): Promise<AuthTokens> {
   try {
+    const clientId = getRequiredEnv('COGNITO_CLIENT_ID');
     const secretHash = getSecretHash(email);
     const params: InitiateAuthCommandInput = {
-      ClientId: CLIENT_ID,
+      ClientId: clientId,
       AuthFlow: 'USER_PASSWORD_AUTH',
       AuthParameters: {
         USERNAME: email,
@@ -194,21 +273,107 @@ async function loginCognito(email: string, password: string): Promise<AuthTokens
       tokenType: result.TokenType,
     };
   } catch (error: unknown) {
-    mapCognitoError(error, 'Cognito login failed');
+    mapCognitoError(error, 'Cognito login failed', { maskAuthErrors: true });
   }
 }
 
 async function logoutCognito(refreshToken: string): Promise<void> {
   try {
+    const clientId = getRequiredEnv('COGNITO_CLIENT_ID');
+    const clientSecret = getOptionalClientSecret();
     const params: RevokeTokenCommandInput = {
-      ClientId: CLIENT_ID,
+      ClientId: clientId,
       Token: refreshToken,
-      ...(CLIENT_SECRET ? { ClientSecret: CLIENT_SECRET } : {}),
+      ...(clientSecret ? { ClientSecret: clientSecret } : {}),
     };
 
     await client.send(new RevokeTokenCommand(params));
   } catch (error: unknown) {
     mapCognitoError(error, 'Cognito logout failed');
+  }
+}
+
+async function deleteUserCognito(email: string): Promise<void> {
+  try {
+    const userPoolId = getRequiredEnv('COGNITO_USER_POOL_ID');
+    const params: AdminDeleteUserCommandInput = {
+      UserPoolId: userPoolId,
+      Username: email,
+    };
+
+    await client.send(new AdminDeleteUserCommand(params));
+  } catch (error: unknown) {
+    mapCognitoError(error, 'Cognito delete user failed');
+  }
+}
+
+async function listUsersCognito(filters?: { role?: UserRole; branch?: UserBranch }): Promise<AuthUserView[]> {
+  try {
+    const userPoolId = getRequiredEnv('COGNITO_USER_POOL_ID');
+    const users: AuthUserView[] = [];
+    let paginationToken: string | undefined;
+
+    do {
+      const params: ListUsersCommandInput = {
+        UserPoolId: userPoolId,
+        Limit: 60,
+        PaginationToken: paginationToken,
+      };
+
+      const response = await client.send(new ListUsersCommand(params));
+      const mapped = (response.Users ?? []).map(toAuthUserViewFromUserType);
+      users.push(...mapped);
+      paginationToken = response.PaginationToken;
+    } while (paginationToken);
+
+    return users.filter((user) => {
+      if (filters?.role && user.role !== filters.role) {
+        return false;
+      }
+      if (filters?.branch && user.branch !== filters.branch) {
+        return false;
+      }
+      return true;
+    });
+  } catch (error: unknown) {
+    mapCognitoError(error, 'Cognito list users failed');
+  }
+}
+
+async function getUserByIdCognito(id: string): Promise<AuthUserView | null> {
+  try {
+    const userPoolId = getRequiredEnv('COGNITO_USER_POOL_ID');
+    const tryFilters = [`sub = "${id}"`, `email = "${id}"`];
+
+    for (const filter of tryFilters) {
+      const response = await client.send(
+        new ListUsersCommand({
+          UserPoolId: userPoolId,
+          Limit: 1,
+          Filter: filter,
+        })
+      );
+
+      const found = response.Users?.[0];
+      if (found) {
+        return toAuthUserViewFromUserType(found);
+      }
+    }
+
+    const params: AdminGetUserCommandInput = {
+      UserPoolId: userPoolId,
+      Username: id,
+    };
+    const response = await client.send(new AdminGetUserCommand(params));
+    return toAuthUserViewFromAdminGetUser(response);
+  } catch (error: unknown) {
+    if (error && typeof error === 'object' && 'name' in error) {
+      const cognitoError = error as { name?: string };
+      if (cognitoError.name === 'UserNotFoundException') {
+        return null;
+      }
+    }
+    mapCognitoError(error, 'Cognito get user failed');
   }
 }
 
@@ -242,5 +407,17 @@ export class CognitoIdentityRepository implements AuthPort {
 
   async logout(refreshToken: string): Promise<void> {
     await logoutCognito(refreshToken);
+  }
+
+  async delete(email: string): Promise<void> {
+    await deleteUserCognito(email);
+  }
+
+  async getUsers(filters?: { role?: UserRole; branch?: UserBranch }): Promise<AuthUserView[]> {
+    return listUsersCognito(filters);
+  }
+
+  async getUserById(id: string): Promise<AuthUserView | null> {
+    return getUserByIdCognito(id);
   }
 }
