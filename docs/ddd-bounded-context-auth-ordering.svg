@@ -59,8 +59,8 @@
 
   <rect x="370" y="394" width="286" height="98" class="infra" />
   <text x="392" y="420" class="label">Infrastructure (Local)</text>
-  <text x="392" y="442" class="small">InMemoryIdentityRepository</text>
-  <text x="392" y="462" class="small">USE_IN_MEMORY_AUTH=true</text>
+  <text x="392" y="442" class="small">DynamoLocalIdentityRepository</text>
+  <text x="392" y="462" class="small">users table via DYNAMODB_ENDPOINT</text>
 
   <rect x="370" y="534" width="286" height="118" class="external" />
   <text x="392" y="560" class="label">External Service</text>
@@ -106,9 +106,9 @@
 
   <rect x="1102" y="356" width="286" height="108" class="infra" />
   <text x="1124" y="382" class="label">Infrastructure (Local)</text>
-  <text x="1124" y="404" class="small">InMemoryOrderRepository</text>
+  <text x="1124" y="404" class="small">DynamoOrderRepository</text>
   <text x="1124" y="424" class="small">InMemoryEmployeeAssignmentRepository</text>
-  <text x="1124" y="444" class="small">USE_IN_MEMORY_ORDERING=true</text>
+  <text x="1124" y="444" class="small">DYNAMODB_ENDPOINT + empty queue URL</text>
 
   <rect x="1102" y="500" width="286" height="134" class="external" />
   <text x="1124" y="526" class="label">External Services</text>

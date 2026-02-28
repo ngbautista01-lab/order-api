@@ -21,6 +21,7 @@ export class OrderService {
     }
 
     async createOrder(dto: CreateOrderDto, actor: UserContext) {
+        const customerId = actor.role === 'CUSTOMER' ? actor.userid : dto.customerId;
 
         let assignedEmployeeId = dto.assignedEmployeeId;
         let employeeBranch: OrderBranch | undefined = dto.employeeBranch
@@ -75,7 +76,7 @@ export class OrderService {
             totalAmount,
             'PENDING',
             now,
-            dto.customerId,
+            customerId,
             assignedEmployeeId,
             employeeBranch,
             actor.userid,

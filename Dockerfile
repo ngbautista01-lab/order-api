@@ -3,8 +3,7 @@ FROM node:20-bookworm-slim
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci \
-  && npm install --no-save serverless@3.40.0 serverless-offline@13.9.0
+RUN npm ci
 
 COPY . .
 
