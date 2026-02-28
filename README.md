@@ -8,10 +8,6 @@ Contextos implementados:
 - `Auth`
 - `Ordering`
 
-Contextos eliminados por estar vacios:
-- `Catalog`
-- `Inventory`
-
 ## Arquitectura
 
 ### AWS runtime
@@ -279,12 +275,12 @@ Que hacen:
 
 ```powershell
 $env:AWS_REGION="us-east-1"
-$env:AWS_ACCOUNT_ID="933713038012"
-$env:COGNITO_USER_POOL_ID="us-east-1_XRXEQsAQb"
-$env:COGNITO_CLIENT_ID="1se9breht1ena90ki4rsq58sac"
-$env:COGNITO_CLIENT_SECRET="TU_SECRET"
-$env:COGNITO_ISSUER_URL="https://cognito-idp.us-east-1.amazonaws.com/us-east-1_XRXEQsAQb"
-$env:ORDER_EMPLOYEE_QUEUE_URL="https://sqs.us-east-1.amazonaws.com/933713038012/order-employee-assignment-dev"
+$env:AWS_ACCOUNT_ID="YOUR_AWS_ACCOUNT_ID"
+$env:COGNITO_USER_POOL_ID="YOUR_COGNITO_USER_POOL_ID"
+$env:COGNITO_CLIENT_ID="YOUR_COGNITO_CLIENT_ID"
+$env:COGNITO_CLIENT_SECRET="YOUR_COGNITO_CLIENT_SECRET"
+$env:COGNITO_ISSUER_URL="YOUR_COGNITO_ISSUER_URL"
+$env:ORDER_EMPLOYEE_QUEUE_URL="YOUR_ORDER_EMPLOYEE_QUEUE_URL"
 ```
 
 2. Validar configuracion:
