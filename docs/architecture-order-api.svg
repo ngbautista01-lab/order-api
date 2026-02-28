@@ -24,7 +24,7 @@
   </defs>
 
   <text x="34" y="48" class="title">Order API - Updated Architecture</text>
-  <text x="34" y="72" class="sub">JWT Authorizer + Observability + Local Offline/In-Memory</text>
+  <text x="34" y="72" class="sub">JWT Authorizer + Cognito + DynamoDB Local + fallback local de asignacion</text>
 
   <rect x="24" y="92" width="1270" height="500" class="aws" />
   <text x="44" y="122" class="label">AWS Cloud Runtime</text>
@@ -89,12 +89,12 @@
   <text x="90" y="722" class="label">serverless-offline :3000</text>
 
   <rect x="346" y="682" width="280" height="72" class="auth" />
-  <text x="374" y="714" class="label">InMemoryIdentityRepository</text>
-  <text x="374" y="734" class="small">USE_IN_MEMORY_AUTH=true</text>
+  <text x="364" y="714" class="label">DynamoLocalIdentityRepository</text>
+  <text x="376" y="734" class="small">users table via DYNAMODB_ENDPOINT</text>
 
   <rect x="672" y="682" width="280" height="72" class="data" />
-  <text x="696" y="714" class="label">InMemoryOrder + Assignment</text>
-  <text x="696" y="734" class="small">USE_IN_MEMORY_ORDERING=true</text>
+  <text x="706" y="714" class="label">DynamoDB Local + fallback</text>
+  <text x="694" y="734" class="small">orders table + in-memory employee assignment</text>
 
   <rect x="1000" y="682" width="250" height="72" class="ops" />
   <text x="1038" y="722" class="label">Postman local env</text>
@@ -103,5 +103,5 @@
   <path d="M626 718 L672 718" class="dash" />
   <path d="M952 718 L1000 718" class="dash" />
 
-  <text x="44" y="578" class="small">Note: SQS is consumed directly by orderCreate (polling + rotation), not by Lambda event-source mapping.</text>
+  <text x="44" y="578" class="small">Note: Orders persist in DynamoDB in both environments; only employee assignment falls back locally when SQS is absent.</text>
 </svg>

@@ -25,10 +25,19 @@ Contextos eliminados por estar vacios:
 Resumen:
 - `Auth` gestiona registro, confirmacion, login, usuarios por rol y branch.
 - `Ordering` gestiona creacion, consulta y actualizacion de ordenes.
+- Los requerimientos minimos de la prueba estan cubiertos por el modulo `Ordering`; `Auth` es una extension adicional.
 - En AWS real, `Auth` usa Cognito.
 - En local, `Auth` usa DynamoDB Local.
 - `Ordering` usa DynamoDB tanto en local como en AWS.
 - La asignacion de empleados usa SQS en AWS real y fallback local si no existe `ORDER_EMPLOYEE_QUEUE_URL`.
+
+### Implementacion real
+
+- El codigo fuente vive en `src/` y se compila a `dist/` antes de desplegar en AWS.
+- `serverless.yml` publica handlers desde `dist/modules/...`, por lo que `npm run build` es parte del flujo de deploy.
+- En AWS, API Gateway protege `Auth` y `Orders` con JWT authorizer de Cognito.
+- En local, `serverless-offline` corre con `--noAuth`; la identidad se resuelve por headers y los usuarios se persisten en DynamoDB Local.
+- `Ordering` siempre persiste en DynamoDB; en local solo cambia la asignacion de empleados, que usa fallback en memoria cuando no hay SQS.
 
 ## Requisitos
 
@@ -212,42 +221,56 @@ Archivos:
 
 1. Importar coleccion y environment local.
 2. Seleccionar `order-api-local`.
-3. Ejecutar la carpeta `Business Cases (Automated)` en este orden:
-- `BC01 Register Public CUSTOMER`
-- `BC02 Confirm Registered CUSTOMER`
-- `BC03 Login Registered CUSTOMER`
-- `BC04 Create Order (CUSTOMER)`
-- `BC05 Get Orders (self)`
-- `BC06 Get Order By Id (self)`
-- `BC07 Update Order Customer Name`
-- `BC08 Delete Order (self)`
+3. Para un flujo automatizado usar `Business Cases (Local Basic)`.
+4. Para pruebas manuales o exploratorias usar las carpetas `Auth` y `Ordering`.
 
 Notas local:
-- Si `businessUserEmail` esta vacio, la coleccion genera uno automaticamente.
-- `confirmationCode` queda en `000000` por defecto.
+- `Business Cases (Local Basic)` es el flujo end-to-end que valida register, confirm, login y CRUD de ordenes.
+- `Business Cases (Ordering Only)` y `Business Cases (Automated)` dependen de usuarios seed/Cognito y no son el flujo principal para local.
+- En local, `confirmationCode` sigue siendo `000000`.
 
 ### Prueba AWS real
 
-1. Importar coleccion y environment AWS.
-2. Configurar variables reales:
+1. Reimportar la coleccion y el environment AWS desde `postman/` para asegurar que Postman tome las variables mas recientes.
+2. Seleccionar el environment `order-api-aws-dev`.
+3. Confirmar o ajustar variables seed del environment:
 - `baseUrl`
-- `businessUserEmail`
-- `confirmationCode`
-3. Ejecutar la carpeta `Business Cases (Automated)` en el mismo orden.
+- `loginEmail`
+- `loginPassword`
+- `customerLoginEmail`
+- `customerLoginPassword`
+- `managerLoginEmail`
+- `managerLoginPassword`
+- `employeeLoginEmail`
+- `employeeLoginPassword`
+Valores validados actualmente en Cognito:
+- `loginEmail=admin02@orderflow.dev`
+- `customerLoginEmail=customer.north.01@orderflow.dev`
+- `managerLoginEmail=manager.north.01@orderflow.dev`
+- `employeeLoginEmail=employee.north.06@orderflow.dev`
+4. Ejecutar segun el objetivo:
+- `Business Cases (Automated)`: flujo mixto auth + ordering con usuarios seed.
+- `Business Cases (Ordering Only)`: evaluacion del modulo de ordenes por rol, branch y status.
+- `Business Cases (Extra Coverage)`: funciones complementarias que no quedan en el flujo principal de ordenes.
 
 Notas AWS:
-- `businessUserEmail` debe ser un correo real para recibir el codigo de confirmacion.
-- `confirmationCode` debe completarse con el codigo recibido antes de correr `BC02`.
+- `Business Cases (Ordering Only)` esta pensada para evaluacion puntual de `Ordering`.
+- Ese flujo cubre customer, admin, manager y employee; ademas filtros por `status`, `employeeBranch` y `customerId`.
+- Si alguno de los usuarios seed no existe en Cognito, ajusta el email/password de esa variable en el environment AWS.
+- Los casos de registro publico (`publicEmail`, `publicManagerEmail`, `businessUserEmail`) no usan usuarios seed; para ejecutarlos en AWS debes colocar correos nuevos antes de correr esas requests.
+- `Business Cases (Local Basic)` es local-only y falla intencionalmente si se ejecuta contra AWS.
+- Si Postman no muestra las variables nuevas del environment, vuelve a importarlo.
 
 ## Docker
 
 Archivos:
-- [Dockerfile](c:\Users\nayi_\OneDrive\Desktop\aws node\order-api\Dockerfile)
-- [docker-compose.yml](c:\Users\nayi_\OneDrive\Desktop\aws node\order-api\docker-compose.yml)
+- `Dockerfile`
+- `docker-compose.yml`
 
 Que hacen:
 - levantan `dynamodb-local`
 - crean tablas `users` y `orders`
+- compilan TypeScript a `dist/`
 - levantan la API con `serverless-offline`
 
 ## Deploy en AWS
@@ -267,13 +290,13 @@ $env:ORDER_EMPLOYEE_QUEUE_URL="https://sqs.us-east-1.amazonaws.com/933713038012/
 2. Validar configuracion:
 
 ```bash
-serverless print --stage dev
+npm run print:aws
 ```
 
 3. Desplegar:
 
 ```bash
-serverless deploy --stage dev
+npm run deploy:aws
 ```
 
 4. Crear tablas si hace falta:
@@ -304,7 +327,5 @@ npm run db:create
 
 - Emular SQS localmente con LocalStack.
 - Agregar GSI en DynamoDB para consultas de usuarios y ordenes mas eficientes.
-- Agregar CI/CD y validaciones automáticas.
+- Agregar CI/CD y validaciones automaticas.
 - Incorporar tracing y dashboards de observabilidad.
-
-

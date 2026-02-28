@@ -3,6 +3,7 @@ import {
   GetCommand,
   PutCommand,
   ScanCommand,
+  TransactWriteCommand,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
 import bcrypt from 'bcryptjs';
@@ -32,12 +33,28 @@ interface StoredLocalUser {
   updatedDate: string;
 }
 
+interface LocalUserEmailIndex {
+  pk: string;
+  sk: string;
+  entity: 'USER_EMAIL';
+  userId: string;
+  email: string;
+}
+
 function getUsersTableName(): string {
   const value = process.env.USERS_TABLE?.trim();
   if (!value) {
     throw new Error('USERS_TABLE is not configured');
   }
   return value;
+}
+
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+function emailIndexKey(email: string): string {
+  return `EMAIL#${normalizeEmail(email)}`;
 }
 
 function base64Url(input: string): string {
@@ -95,7 +112,7 @@ function toStoredUser(user: User, passwordHash: string): StoredLocalUser {
     sk: `USER#${user.id}`,
     entity: 'USER',
     id: user.id,
-    email: user.email,
+    email: normalizeEmail(user.email),
     name: user.name,
     lastname: user.lastname,
     phone: user.phone,
@@ -107,6 +124,17 @@ function toStoredUser(user: User, passwordHash: string): StoredLocalUser {
     confirmed: false,
     createdDate: user.createdDate.toISOString(),
     updatedDate: user.updatedDate.toISOString(),
+  };
+}
+
+function toLocalUserEmailIndex(user: User): LocalUserEmailIndex {
+  const email = normalizeEmail(user.email);
+  return {
+    pk: emailIndexKey(email),
+    sk: emailIndexKey(email),
+    entity: 'USER_EMAIL',
+    userId: user.id,
+    email,
   };
 }
 
@@ -128,9 +156,38 @@ function toAuthUserView(user: StoredLocalUser): AuthUserView {
 }
 
 async function findUserByEmail(email: string): Promise<StoredLocalUser | null> {
+  const normalizedEmail = normalizeEmail(email);
+  const index = await dynamoDocumentClient.send(
+    new GetCommand({
+      TableName: getUsersTableName(),
+      Key: {
+        pk: emailIndexKey(normalizedEmail),
+        sk: emailIndexKey(normalizedEmail),
+      },
+      ConsistentRead: true,
+    })
+  );
+
+  const userId = (index.Item as LocalUserEmailIndex | undefined)?.userId;
+  if (userId) {
+    const direct = await dynamoDocumentClient.send(
+      new GetCommand({
+        TableName: getUsersTableName(),
+        Key: {
+          pk: `USER#${userId}`,
+          sk: `USER#${userId}`,
+        },
+        ConsistentRead: true,
+      })
+    );
+
+    return (direct.Item as StoredLocalUser | undefined) ?? null;
+  }
+
   const result = await dynamoDocumentClient.send(
     new ScanCommand({
       TableName: getUsersTableName(),
+      ConsistentRead: true,
       FilterExpression: '#entity = :entity AND #email = :email',
       ExpressionAttributeNames: {
         '#entity': 'entity',
@@ -138,7 +195,7 @@ async function findUserByEmail(email: string): Promise<StoredLocalUser | null> {
       },
       ExpressionAttributeValues: {
         ':entity': 'USER',
-        ':email': email,
+        ':email': normalizedEmail,
       },
       Limit: 1,
     })
@@ -174,12 +231,26 @@ export class DynamoLocalIdentityRepository implements AuthPort {
 
     const passwordHash = await bcrypt.hash(password, 8);
     const stored = toStoredUser(user, passwordHash);
+    const emailIndex = toLocalUserEmailIndex(user);
 
     await dynamoDocumentClient.send(
-      new PutCommand({
-        TableName: getUsersTableName(),
-        Item: stored,
-        ConditionExpression: 'attribute_not_exists(pk)',
+      new TransactWriteCommand({
+        TransactItems: [
+          {
+            Put: {
+              TableName: getUsersTableName(),
+              Item: stored,
+              ConditionExpression: 'attribute_not_exists(pk)',
+            },
+          },
+          {
+            Put: {
+              TableName: getUsersTableName(),
+              Item: emailIndex,
+              ConditionExpression: 'attribute_not_exists(pk)',
+            },
+          },
+        ],
       })
     );
 
@@ -291,9 +362,24 @@ export class DynamoLocalIdentityRepository implements AuthPort {
     }
 
     await dynamoDocumentClient.send(
-      new DeleteCommand({
-        TableName: getUsersTableName(),
-        Key: { pk: user.pk, sk: user.sk },
+      new TransactWriteCommand({
+        TransactItems: [
+          {
+            Delete: {
+              TableName: getUsersTableName(),
+              Key: { pk: user.pk, sk: user.sk },
+            },
+          },
+          {
+            Delete: {
+              TableName: getUsersTableName(),
+              Key: {
+                pk: emailIndexKey(user.email),
+                sk: emailIndexKey(user.email),
+              },
+            },
+          },
+        ],
       })
     );
   }
@@ -302,6 +388,7 @@ export class DynamoLocalIdentityRepository implements AuthPort {
     const result = await dynamoDocumentClient.send(
       new ScanCommand({
         TableName: getUsersTableName(),
+        ConsistentRead: true,
         FilterExpression: '#entity = :entity',
         ExpressionAttributeNames: {
           '#entity': 'entity',
