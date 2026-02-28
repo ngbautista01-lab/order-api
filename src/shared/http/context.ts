@@ -20,7 +20,7 @@ function header(event: APIGatewayProxyEvent, name: string): string | undefined {
 }
 
 export function getClaims(event: APIGatewayProxyEvent): Record<string, unknown> {
-  const authorizer = event.requestContext.authorizer as
+  const authorizer = event.requestContext?.authorizer as
     | { claims?: Record<string, unknown>; jwt?: { claims?: Record<string, unknown> } }
     | undefined;
   return authorizer?.claims ?? authorizer?.jwt?.claims ?? {};

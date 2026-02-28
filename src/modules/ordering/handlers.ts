@@ -4,7 +4,6 @@ import { getUserContext } from "../../shared/http/context";
 import { OrderService } from "./application/service";
 import { DynamoOrderRepository } from "./infrastructure/order.repo";
 import { SQSEmployeeAssignmentRepository } from "./infrastructure/sqs-employee-assignment";
-import { InMemoryOrderRepository } from "./infrastructure/in-memory-order.repo";
 import { InMemoryEmployeeAssignmentRepository } from "./infrastructure/in-memory-employee-assignment";
 import {
   createOrderRequestSchema,
@@ -17,10 +16,10 @@ import { toHttpError } from "../../shared/http/error-handler";
 import { logError, logInfo } from "../../shared/observability/logger";
 
 function createService(): OrderService {
-  const useInMemory = process.env.USE_IN_MEMORY_ORDERING === "true";
+  const useLocalAssignment = !process.env.ORDER_EMPLOYEE_QUEUE_URL?.trim();
   return new OrderService(
-    useInMemory ? new InMemoryOrderRepository() : new DynamoOrderRepository(),
-    useInMemory ? new InMemoryEmployeeAssignmentRepository() : new SQSEmployeeAssignmentRepository(),
+    new DynamoOrderRepository(),
+    useLocalAssignment ? new InMemoryEmployeeAssignmentRepository() : new SQSEmployeeAssignmentRepository(),
   );
 }
 

@@ -2,7 +2,7 @@ import { APIGatewayProxyHandler } from 'aws-lambda';
 import { ZodType } from 'zod';
 import { AuthService } from './application/service';
 import { CognitoIdentityRepository } from './infrastructure/cognito.identity';
-import { InMemoryIdentityRepository } from './infrastructure/in-memory.identity';
+import { DynamoLocalIdentityRepository } from './infrastructure/dynamo-local.identity';
 import { getAccessToken, getClaims, getUserContext } from '../../shared/http/context';
 import { toHttpError } from '../../shared/http/error-handler';
 import { logError, logInfo } from '../../shared/observability/logger';
@@ -18,8 +18,8 @@ import {
 } from './schema';
 
 function createAuthService(): AuthService {
-  const useInMemory = process.env.USE_IN_MEMORY_AUTH === 'true';
-  const repository = useInMemory ? new InMemoryIdentityRepository() : new CognitoIdentityRepository();
+  const useLocalDynamo = !!process.env.DYNAMODB_ENDPOINT?.trim();
+  const repository = useLocalDynamo ? new DynamoLocalIdentityRepository() : new CognitoIdentityRepository();
   return new AuthService(repository);
 }
 
@@ -149,7 +149,31 @@ export const login: APIGatewayProxyHandler = async (event) => {
     const payload = parseJsonBody(event);
     const data = validateBody(loginRequestSchema, payload);
     const tokens = await service.login(data);
-    return json(200, tokens);
+    const tokenBag = tokens as unknown as Record<string, unknown>;
+    const accessToken =
+      (typeof tokenBag.accessToken === 'string' && tokenBag.accessToken) ||
+      (typeof tokenBag.AccessToken === 'string' && tokenBag.AccessToken) ||
+      (typeof tokenBag.access_token === 'string' && tokenBag.access_token);
+    const idToken =
+      (typeof tokenBag.idToken === 'string' && tokenBag.idToken) ||
+      (typeof tokenBag.IdToken === 'string' && tokenBag.IdToken) ||
+      (typeof tokenBag.id_token === 'string' && tokenBag.id_token);
+    const refreshToken =
+      (typeof tokenBag.refreshToken === 'string' && tokenBag.refreshToken) ||
+      (typeof tokenBag.RefreshToken === 'string' && tokenBag.RefreshToken) ||
+      (typeof tokenBag.refresh_token === 'string' && tokenBag.refresh_token);
+
+    if (!accessToken) {
+      throw new Error('Login response does not include access token');
+    }
+
+    return json(200, {
+      accessToken,
+      idToken,
+      refreshToken,
+      expiresIn: tokenBag.expiresIn ?? tokenBag.ExpiresIn,
+      tokenType: tokenBag.tokenType ?? tokenBag.TokenType ?? 'Bearer',
+    });
   } catch (err: unknown) {
     const response = toHttpError(err, 'Login failed');
     return json(response.statusCode, response.body);
