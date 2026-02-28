@@ -1,15 +1,15 @@
-org: projects13
-app: orderflow-api
 service: order-api
+frameworkVersion: '3'
 
 custom:
   stage: ${opt:stage, 'dev'}
   awsRegion: ${env:AWS_REGION, 'us-east-1'}
   awsAccountId: ${env:AWS_ACCOUNT_ID, '933713038012'}
   ordersTableName: ${self:service}-${self:custom.stage}-orders
-  cognitoUserPoolId: ${env:COGNITO_USER_POOL_ID}
-  cognitoIssuerUrl: ${env:COGNITO_ISSUER_URL}
-  cognitoClientId: ${env:COGNITO_CLIENT_ID, ssm:/order-api/${self:custom.stage}/cognito-client-id}
+  usersTableName: ${self:service}-${self:custom.stage}-users
+  cognitoUserPoolId: ${env:COGNITO_USER_POOL_ID, 'local-user-pool'}
+  cognitoIssuerUrl: ${env:COGNITO_ISSUER_URL, 'https://cognito-idp.us-east-1.amazonaws.com/local-user-pool'}
+  cognitoClientId: ${env:COGNITO_CLIENT_ID, 'local-client-id'}
   serverless-offline:
     httpPort: 3000
 
@@ -19,6 +19,7 @@ plugins:
 provider:
   name: aws
   runtime: nodejs20.x
+  timeout: 30
   region: ${self:custom.awsRegion}
   logs:
     httpApi: true
@@ -57,114 +58,126 @@ provider:
             - dynamodb:Scan
           Resource:
             - arn:aws:dynamodb:${self:provider.region}:${self:custom.awsAccountId}:table/${self:custom.ordersTableName}
+            - arn:aws:dynamodb:${self:provider.region}:${self:custom.awsAccountId}:table/${self:custom.usersTableName}
   environment:
     COGNITO_CLIENT_ID: ${self:custom.cognitoClientId}
     COGNITO_USER_POOL_ID: ${self:custom.cognitoUserPoolId}
     COGNITO_CLIENT_SECRET: ${env:COGNITO_CLIENT_SECRET, ''}
     ORDER_PENDING_MAX_DAYS: ${env:ORDER_PENDING_MAX_DAYS, '120'}
-    ORDER_EMPLOYEE_QUEUE_URL: ${env:ORDER_EMPLOYEE_QUEUE_URL}
+    ORDER_EMPLOYEE_QUEUE_URL: ${env:ORDER_EMPLOYEE_QUEUE_URL, ''}
     ORDERS_TABLE: ${self:custom.ordersTableName}
+    USERS_TABLE: ${env:USERS_TABLE, self:custom.usersTableName}
+    DYNAMODB_ENDPOINT: ${env:DYNAMODB_ENDPOINT, ''}
 
 functions:
   authRegister:
-    handler: src/modules/auth/handlers.register
+    handler: dist/modules/auth/handlers.register
     events:
       - httpApi:
           path: /auth/register
           method: post
 
   authConfirm:
-    handler: src/modules/auth/handlers.confirm
+    handler: dist/modules/auth/handlers.confirm
     events:
       - httpApi:
           path: /auth/confirm
           method: post
 
   authLogin:
-    handler: src/modules/auth/handlers.login
+    handler: dist/modules/auth/handlers.login
     events:
       - httpApi:
           path: /auth/login
           method: post
 
   authLogout:
-    handler: src/modules/auth/handlers.logout
+    handler: dist/modules/auth/handlers.logout
     events:
       - httpApi:
           path: /auth/logout
           method: post
 
   authUpdateUser:
-    handler: src/modules/auth/handlers.updateUser
+    handler: dist/modules/auth/handlers.updateUser
     events:
       - httpApi:
           path: /auth/user
           method: patch
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   authDeleteUser:
-    handler: src/modules/auth/handlers.deleteUser
+    handler: dist/modules/auth/handlers.deleteUser
     events:
       - httpApi:
           path: /auth/user
           method: delete
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   authGetUsers:
-    handler: src/modules/auth/handlers.getUsers
+    handler: dist/modules/auth/handlers.getUsers
     events:
       - httpApi:
           path: /auth/users
           method: get
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   authGetUserById:
-    handler: src/modules/auth/handlers.getUserById
+    handler: dist/modules/auth/handlers.getUserById
     events:
       - httpApi:
           path: /auth/users/{id}
           method: get
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   orderCreate:
-    handler: src/modules/ordering/handlers.createOrder
+    handler: dist/modules/ordering/handlers.createOrder
     events:
       - httpApi:
           path: /orders
           method: post
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   orderGetAll:
-    handler: src/modules/ordering/handlers.getOrders
+    handler: dist/modules/ordering/handlers.getOrders
     events:
       - httpApi:
           path: /orders
           method: get
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   orderGetById:
-    handler: src/modules/ordering/handlers.getOrderById
+    handler: dist/modules/ordering/handlers.getOrderById
     events:
       - httpApi:
           path: /orders/{id}
           method: get
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   orderUpdate:
-    handler: src/modules/ordering/handlers.updateOrder
+    handler: dist/modules/ordering/handlers.updateOrder
     events:
       - httpApi:
           path: /orders/{id}
           method: patch
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   orderDelete:
-    handler: src/modules/ordering/handlers.deleteOrder
+    handler: dist/modules/ordering/handlers.deleteOrder
     events:
       - httpApi:
           path: /orders/{id}
           method: delete
-          authorizer: cognitoJwt
+          authorizer:
+            name: cognitoJwt
 
   hello:
     handler: handler.hello

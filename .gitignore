@@ -1,5 +1,6 @@
 node_modules
 .serverless
+undefined/
 
 # local env files
 .env
