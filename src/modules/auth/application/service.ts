@@ -113,10 +113,16 @@ export class AuthService {
     });
   }
 
-  async deleteUser(dto: DeleteUserDto, actorRoleInput: string): Promise<void> {
+  async deleteUser(dto: DeleteUserDto, actorRoleInput: string, actorUserId: string): Promise<void> {
     const actorRole = mapUserRoleInput(actorRoleInput);
-    if (actorRole !== 'ADMIN') {
-      forbidden('Only ADMIN can delete users');
+    const targetUser = await this.authRepository.getUserById(dto.email);
+
+    if (!targetUser?.role) {
+      notFound('User not found');
+    }
+
+    if (dto.email !== actorUserId) {
+      assertCanCreateRole(actorRole, targetUser.role);
     }
 
     await this.authRepository.delete(dto.email);
