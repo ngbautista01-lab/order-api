@@ -115,13 +115,21 @@ export class AuthService {
 
   async deleteUser(dto: DeleteUserDto, actorRoleInput: string, actorUserId: string): Promise<void> {
     const actorRole = mapUserRoleInput(actorRoleInput);
+    const actorUser = await this.authRepository.getUserById(actorUserId);
     const targetUser = await this.authRepository.getUserById(dto.email);
 
     if (!targetUser?.role) {
       notFound('User not found');
     }
 
-    if (dto.email !== actorUserId) {
+    const isSelfDelete =
+      !!actorUser &&
+      (
+        (actorUser.id && actorUser.id === targetUser.id) ||
+        (actorUser.email && actorUser.email === targetUser.email)
+      );
+
+    if (!isSelfDelete) {
       assertCanCreateRole(actorRole, targetUser.role);
     }
 

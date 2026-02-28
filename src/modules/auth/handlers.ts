@@ -218,7 +218,7 @@ export const deleteUser: APIGatewayProxyHandler = async (event) => {
       items.map(async (item, index) => {
         try {
           const data = validateBody(deleteUserRequestSchema, item);
-          await service.deleteUser(data, actor.role);
+          await service.deleteUser(data, actor.role, actor.userId);
           return { index, ok: true, message: 'User deleted successfully' };
         } catch (error: unknown) {
           return {
